@@ -1,0 +1,103 @@
+/* Phone layout: grouped iPhone-style settings. */
+
+/* Phone layout: Settings like the iPhone app (grouped, inset lists) */
+@media (max-width: 760px) {
+  .app .settings.page-open .settings-main {
+    display: flex;
+  }
+  .app:has(.settings) .rail {
+    display: none;
+  }
+  .settings-header {
+    position: relative;
+    justify-content: flex-start;
+  }
+  .settings-header h1 {
+    position: absolute;
+    left: 0;
+    right: 0;
+    text-align: center;
+    font-size: 17px;
+    font-weight: 600;
+    pointer-events: none;
+  }
+  .settings-nav {
+    padding: 0 16px 40px;
+    background: var(--page);
+    overflow-y: auto;
+  }
+  .settings-nav .profile-card {
+    background: var(--ios-group, #1c1c1e);
+    border-radius: 12px;
+    padding: 12px 14px;
+    margin: 8px 0 20px;
+  }
+  .settings-nav .profile-card .avatar,
+  .settings-nav .profile-card > :first-child {
+    flex-shrink: 0;
+  }
+  .settings-nav .item {
+    background: var(--ios-group, #1c1c1e);
+    border-radius: 0;
+    height: 46px;
+    padding: 0 14px;
+    font-size: 17px;
+    position: relative;
+  }
+  .settings-nav .item::after {
+    content: "";
+    position: absolute;
+    left: 48px;
+    right: 0;
+    bottom: 0;
+    height: 0.5px;
+    background: rgba(127, 127, 127, 0.3);
+  }
+  .settings-nav .profile-card + div > .item,
+  .settings-nav div:has(> .sep) > .item {
+    border-top-left-radius: 12px;
+    border-top-right-radius: 12px;
+  }
+  .settings-nav > div:has(+ div > .sep) > .item,
+  .settings-nav > div:last-child > .item {
+    border-bottom-left-radius: 12px;
+    border-bottom-right-radius: 12px;
+  }
+  .settings-nav > div:has(+ div > .sep) > .item::after,
+  .settings-nav > div:last-child > .item::after {
+    display: none;
+  }
+  .settings-nav .sep {
+    height: 20px;
+    background: transparent;
+    margin: 0;
+  }
+  .settings-nav .item.active {
+    background: var(--ios-group, #1c1c1e);
+  }
+  .settings-main {
+    background: var(--page);
+  }
+  .settings-main .card {
+    background: var(--ios-group, #1c1c1e);
+    border-radius: 12px;
+  }
+  .settings-main .page-top {
+    justify-content: center;
+    padding-left: 52px;
+    padding-right: 52px;
+  }
+  .settings-main .page-top h2 {
+    font-size: 17px;
+    font-weight: 600;
+  }
+}
+:root:not([data-theme="dark"]) {
+  --ios-group: #ffffff;
+}
+@media (max-width: 760px) {
+  :root:not([data-theme="dark"]) .settings-nav,
+  :root:not([data-theme="dark"]) .settings-main {
+    background: #f2f2f7;
+  }
+}

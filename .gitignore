@@ -1,0 +1,6 @@
+.DS_Store
+.env
+.env.local
+_to_delete/
+.ruff_cache/
+*.tsbuildinfo

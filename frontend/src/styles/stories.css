@@ -1,0 +1,292 @@
+/* Stories list, composer and viewer. */
+
+/* ===================== Stories ===================== */
+.story-ring {
+  position: relative;
+  display: inline-flex;
+  border-radius: 50%;
+  padding: 2px;
+  flex-shrink: 0;
+}
+.story-ring.unviewed {
+  box-shadow: 0 0 0 2px var(--accent);
+}
+.story-ring.viewed {
+  box-shadow: 0 0 0 1.5px rgba(127, 127, 127, 0.45);
+}
+.story-add {
+  position: absolute;
+  right: -2px;
+  bottom: -2px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  border: 2px solid var(--panel);
+}
+.story-row {
+  gap: 12px;
+}
+.story-thumb {
+  border-radius: 6px;
+  flex-shrink: 0;
+  display: block;
+  overflow: hidden;
+}
+.story-thumb.text {
+  display: grid;
+  place-items: center;
+  color: #fff;
+  font-size: 6px;
+  font-weight: 600;
+  text-align: center;
+  padding: 3px;
+  line-height: 1.2;
+}
+.story-thumb.text span {
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+}
+.list-section {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-2);
+  padding: 12px 16px 4px;
+}
+.story-compose {
+  border-radius: 14px;
+  height: 340px;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+.story-compose textarea {
+  width: 100%;
+  height: 100%;
+  background: transparent;
+  border: 0;
+  outline: none;
+  resize: none;
+  color: #fff;
+  font: inherit;
+  font-size: 24px;
+  font-weight: 600;
+  text-align: center;
+  padding-top: 110px;
+}
+.story-compose textarea::placeholder {
+  color: rgba(255, 255, 255, 0.7);
+}
+.story-bgs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 0 4px;
+}
+.swatch.small {
+  width: 28px;
+  height: 28px;
+}
+.story-viewer {
+  position: relative;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  background: #0b0b0b;
+  min-height: 0;
+  height: 100%;
+  color: #fff;
+}
+.story-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  color: #fff;
+}
+.story-nav {
+  color: #fff;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+  display: grid;
+  place-items: center;
+}
+.story-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  height: calc(100% - 40px);
+  max-height: 760px;
+}
+.story-card {
+  position: relative;
+  height: calc(100% - 52px);
+  aspect-ratio: 9 / 16;
+  border-radius: 16px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  user-select: none;
+}
+.story-bars {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  right: 10px;
+  display: flex;
+  gap: 4px;
+  z-index: 3;
+}
+.story-bars > span {
+  flex: 1;
+  height: 3px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.35);
+  overflow: hidden;
+}
+.story-bars > span > span {
+  display: block;
+  height: 100%;
+  background: #fff;
+}
+.story-head {
+  position: absolute;
+  top: 20px;
+  left: 12px;
+  right: 8px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  z-index: 3;
+  font-size: 14px;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+}
+.story-head .who {
+  font-weight: 600;
+}
+.story-head .when {
+  opacity: 0.8;
+  flex: 1;
+}
+.story-head .icon-btn {
+  color: #fff;
+}
+.story-text {
+  padding: 32px;
+  font-size: 26px;
+  font-weight: 600;
+  text-align: center;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.story-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.story-caption {
+  position: absolute;
+  bottom: 18px;
+  left: 16px;
+  right: 16px;
+  text-align: center;
+  font-size: 15px;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+}
+.story-tap {
+  position: absolute;
+  top: 60px;
+  bottom: 0;
+  width: 35%;
+  z-index: 2;
+}
+.story-tap.left {
+  left: 0;
+}
+.story-tap.right {
+  right: 0;
+}
+.story-reply {
+  width: 100%;
+  display: flex;
+  gap: 8px;
+}
+.story-reply input {
+  flex: 1;
+  height: 38px;
+  border-radius: 19px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  background: transparent;
+  color: #fff;
+  padding: 0 16px;
+  font: inherit;
+  outline: none;
+}
+.story-views-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #fff;
+  font-size: 14px;
+  padding: 8px 14px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.12);
+}
+.story-quote {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  padding: 6px 8px;
+  margin: 0 -4px 6px;
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.14);
+  border-left: 3px solid currentColor;
+  font-size: 13px;
+}
+.msg-row.in .story-quote {
+  background: rgba(127, 127, 127, 0.16);
+}
+.story-quote .sq-title {
+  display: block;
+  font-weight: 600;
+}
+.story-quote .sq-text {
+  display: block;
+  opacity: 0.85;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 220px;
+}
+@media (max-width: 760px) {
+  .story-nav {
+    display: none;
+  }
+  .story-viewer {
+    position: fixed;
+    inset: 0;
+    z-index: 40;
+  }
+  .story-stage {
+    height: 100%;
+    max-height: none;
+    width: 100%;
+    padding: 8px 8px 12px;
+  }
+  .story-card {
+    width: 100%;
+    height: auto;
+    flex: 1;
+    aspect-ratio: auto;
+  }
+}

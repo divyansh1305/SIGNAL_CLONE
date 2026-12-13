@@ -1,0 +1,135 @@
+/* Responsive layout (tablet, phone) and theme details. */
+
+/* ==========================================================================
+   Responsive: tablet and mobile (mobile follows Signal's phone layout)
+   ========================================================================== */
+@media (max-width: 1000px) {
+  :root {
+    --list-w: 290px;
+  }
+}
+@media (max-width: 760px) {
+  :root {
+    --list-w: 100%;
+  }
+  .app {
+    flex-direction: column-reverse;
+  }
+  .rail {
+    width: 100%;
+    height: 60px;
+    flex-direction: row;
+    padding: 0 16px;
+    border-right: none;
+    border-top: 1px solid var(--divider);
+  }
+  .rail-top,
+  .rail-bottom {
+    flex-direction: row;
+  }
+  .rail-top {
+    flex: 1;
+    justify-content: space-around;
+  }
+  .rail-hamburger,
+  .rail-spacer {
+    display: none !important;
+  }
+  .app-body {
+    min-height: 0;
+  }
+  .left-pane {
+    border-right: none;
+  }
+  .app.detail-open .left-pane {
+    display: none;
+  }
+  .app:not(.detail-open) .main-pane {
+    display: none;
+  }
+  .app.detail-open .rail {
+    display: none;
+  }
+  .conv-header .back-btn {
+    display: inline-flex;
+  }
+  .msg-col {
+    max-width: 80%;
+  }
+  .msg-actions {
+    display: none;
+  }
+  .settings-nav {
+    width: 100%;
+    border-right: none;
+  }
+  .settings.page-open .settings-nav {
+    display: none;
+  }
+  .settings:not(.page-open) .settings-main {
+    display: none;
+  }
+  .page-inner {
+    padding: 8px 16px 40px;
+  }
+  .media {
+    max-width: 100%;
+  }
+  .pane-footer {
+    position: fixed;
+  }
+}
+@media (min-width: 761px) {
+  .mobile-only {
+    display: none !important;
+  }
+}
+
+/* group sender names use each member's avatar colour (light theme values) */
+:root:not([data-theme="dark"]) {
+  --sender-A100: #3838f5;
+  --sender-A110: #1251d3;
+  --sender-A120: #086da0;
+  --sender-A130: #067906;
+  --sender-A140: #661aff;
+  --sender-A150: #9f00f0;
+  --sender-A160: #b8057c;
+  --sender-A170: #be0404;
+  --sender-A180: #836b01;
+  --sender-A190: #7d6f40;
+  --sender-A200: #4f4f6d;
+  --sender-A210: #5c5c5c;
+}
+/* the second circle of a delivered/read icon is cut out with the colour behind it */
+.meta {
+  --status-gap: var(--bubble-in);
+  --check-on-fill: var(--bubble-in);
+}
+.msg-row.out .meta {
+  --status-gap: var(--bubble-out);
+  --check-on-fill: var(--bubble-out);
+}
+.bubble.jumbo .meta {
+  --status-gap: var(--page);
+  --check-on-fill: var(--page);
+}
+.bubble.media-only .meta {
+  --status-gap: transparent;
+  --check-on-fill: #000;
+}
+.conv-row .side {
+  --status-gap: var(--panel);
+  --check-on-fill: var(--panel);
+}
+.conv-row:hover .side {
+  --status-gap: var(--hover);
+  --check-on-fill: var(--hover);
+}
+.conv-row.selected .side {
+  --status-gap: var(--selected);
+  --check-on-fill: var(--selected);
+}
+.card .row .value {
+  --status-gap: var(--card);
+  --check-on-fill: var(--card);
+}

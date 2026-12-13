@@ -1,0 +1,105 @@
+/* Splash screen and shared auth pieces. */
+
+/* ==========================================================================
+   Onboarding (styled after Signal's registration screens)
+   ========================================================================== */
+.onboarding {
+  height: 100vh;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: var(--page);
+  padding: 24px;
+  overflow-y: auto;
+  position: relative;
+}
+
+.country-btn {
+  display: flex;
+  align-items: center;
+  height: 40px;
+  padding: 0 12px;
+  border-radius: 8px;
+  background: var(--input);
+  width: 100%;
+  gap: 8px;
+}
+.country-btn .grow {
+  flex: 1;
+  text-align: left;
+}
+
+.form-error {
+  color: var(--danger);
+  font-size: 13px;
+  min-height: 18px;
+}
+.link-btn {
+  color: var(--link);
+  font-weight: 500;
+  font-size: 13px;
+}
+.demo-list {
+  width: 100%;
+  margin-top: 20px;
+  border-top: 1px solid var(--divider);
+  padding-top: 12px;
+  text-align: left;
+}
+.terms {
+  position: absolute;
+  bottom: 24px;
+  font-size: 12px;
+  color: var(--text-2);
+}
+.spinner {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 3px solid var(--btn);
+  border-top-color: var(--accent);
+  animation: spin 0.8s linear infinite;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.splash {
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.spin-slow {
+  animation: spin 2.4s linear infinite;
+}
+
+kbd.kbd {
+  display: inline-block;
+  border: 1px solid var(--border);
+  border-bottom-width: 2px;
+  border-radius: 4px;
+  padding: 0 5px;
+  font-size: 11px;
+  font-family: var(--font);
+  min-width: 20px;
+  text-align: center;
+  background: var(--card);
+  color: var(--text);
+}
+.shortcut-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 4px;
+  gap: 12px;
+  border-bottom: 1px solid var(--divider);
+}
+.shortcut-row .keys {
+  display: flex;
+  gap: 4px;
+  flex-shrink: 0;
+}

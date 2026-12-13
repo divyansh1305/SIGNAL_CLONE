@@ -1,0 +1,82 @@
+/* Settings: delete account, chat colour, phone privacy. */
+
+/* ---------- Settings: delete account, chat colour ---------- */
+.delete-account {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 420px;
+}
+.delete-account .lead {
+  font-weight: 600;
+  margin: 0;
+}
+.delete-account ul {
+  margin: 0;
+  padding-left: 20px;
+  color: var(--text-2);
+  line-height: 1.7;
+}
+.delete-account .muted {
+  font-size: 13px;
+  margin: 0 0 8px;
+}
+.delete-account .btn {
+  align-self: flex-start;
+  margin-top: 6px;
+}
+.field-label {
+  font-size: 13px;
+  color: var(--text-2);
+}
+.phone-input {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--input);
+  border-radius: 8px;
+  padding: 2px 4px 2px 2px;
+}
+.phone-input input {
+  flex: 1;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  padding: 8px 6px;
+  outline: none;
+}
+.field-error {
+  color: var(--danger);
+  font-size: 13px;
+}
+.color-preview {
+  background: var(--panel);
+  border-radius: 12px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+.color-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, 44px);
+  gap: 12px;
+}
+.swatch {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 0;
+  cursor: pointer;
+  outline: 2px solid transparent;
+  outline-offset: 3px;
+}
+.swatch.on {
+  outline-color: var(--text);
+}
+.phone-input .country-btn {
+  width: auto;
+  background: transparent;
+}
