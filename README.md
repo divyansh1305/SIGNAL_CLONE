@@ -7,7 +7,7 @@ indicators, reactions, replies, disappearing messages, stories, linked devices a
 - **Frontend:** Next.js 15 (App Router) + React 19 + TypeScript — `frontend/`
 - **Backend:** Python FastAPI + SQLAlchemy 2 + SQLite — `backend/`
 - **Real time:** WebSockets (FastAPI) — one socket per browser tab
-- **Live demo:** _add the Vercel link here_ · **API:** _add the Render link here_
+- **Live demo:** https://signal-clone-web-ten.vercel.app · **API:** https://signal-clone-api-ed6o.onrender.com
 
 > Phone verification and end-to-end encryption are **simulated** (the brief allows this).
 > Every account accepts the code **123456**.
